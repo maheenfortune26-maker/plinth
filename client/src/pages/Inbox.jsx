@@ -48,6 +48,17 @@ export default function Inbox() {
 
   useEffect(() => bottom.current?.scrollIntoView({ behavior: "smooth" }), [messages]);
 
+  // Fallback for hosts without WebSockets (e.g. Vercel): refresh every 5 seconds while the tab is open
+  useEffect(() => {
+    const t = setInterval(() => {
+      if (document.hidden) return;
+      loadConvos();
+      if (activeRef.current)
+        http.get(`/chat/conversations/${activeRef.current}/messages`).then((r) => setMessages(r.data.messages)).catch(() => {});
+    }, 5000);
+    return () => clearInterval(t);
+  }, []);
+
   const current = convos?.find((c) => c._id === active);
 
   const send = async (e) => {
