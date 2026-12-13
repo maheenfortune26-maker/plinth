@@ -15,8 +15,8 @@ export default function Home() {
     <>
       <section className="container-x grid gap-10 pb-16 pt-12 md:grid-cols-12 md:pt-20">
         <div className="md:col-span-6 md:pr-8">
-          <h1 className="text-[2.6rem] font-bold leading-[1.05] sm:text-6xl">Made by hand. Sold by the person who made it.</h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-stone-700">Ceramics, textiles, prints and small-batch goods from independent makers, shipped straight from their studios.</p>
+          <h1 className="text-[2.6rem] font-bold leading-[1.05] sm:text-6xl">Everyday objects, beautifully chosen.</h1>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-stone-700">Home goods, stationery, jewelry and accessories from independent stores, all in one place.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/shop" className="btn-primary px-6 py-3">Shop new arrivals</Link>
             <Link to="/sell" className="btn-outline px-6 py-3">Open your shop</Link>
@@ -47,13 +47,13 @@ export default function Home() {
 
       <section className="container-x mt-16">
         <div className="mb-6 flex items-end justify-between">
-          <h2 className="text-3xl font-bold">New from the studios</h2>
+          <h2 className="text-3xl font-bold">New arrivals</h2>
           <Link to="/shop" className="text-sm font-medium text-moss hover:underline">See everything</Link>
         </div>
         {latest.loading ? <PageLoader /> : latest.data?.products?.length ? (
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">{latest.data.products.map((p) => <ProductCard key={p._id} product={p} />)}</div>
         ) : (
-          <Empty title="No products yet" hint="Once makers list their work it will show up here." action={<Link to="/sell" className="btn-primary">Open the first shop</Link>} />
+          <Empty title="No products yet" hint="Once stores list their products they will show up here." action={<Link to="/sell" className="btn-primary">Open the first shop</Link>} />
         )}
       </section>
 
@@ -61,7 +61,7 @@ export default function Home() {
         <section className="mt-20 bg-moss py-16 text-white">
           <div className="container-x">
             <h2 className="text-3xl font-bold">Running now</h2>
-            <p className="mt-2 text-white/75">Limited-time collections from our makers.</p>
+            <p className="mt-2 text-white/75">Limited-time collections from our stores.</p>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {events.data.events.slice(0, 2).map((e) => (
                 <Link key={e._id} to={`/product/${e._id}`} className="flex gap-4 rounded-lg bg-white p-3 text-ink">
@@ -89,8 +89,8 @@ export default function Home() {
       {shops.data?.shops?.length > 0 && (
         <section className="container-x mt-20">
           <div className="mb-6 flex items-end justify-between">
-            <h2 className="text-3xl font-bold">Meet the makers</h2>
-            <Link to="/makers" className="text-sm font-medium text-moss hover:underline">All makers</Link>
+            <h2 className="text-3xl font-bold">Featured stores</h2>
+            <Link to="/makers" className="text-sm font-medium text-moss hover:underline">All stores</Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {shops.data.shops.slice(0, 4).map((s) => (

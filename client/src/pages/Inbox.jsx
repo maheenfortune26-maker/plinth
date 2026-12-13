@@ -79,7 +79,7 @@ export default function Inbox() {
     <div className="container-x py-8">
       <h1 className="mb-6 text-4xl font-bold">Messages</h1>
       {convos.length === 0 ? (
-        <Empty title="No conversations yet" hint="Open a product or shop page and choose “Message” to ask a maker a question." />
+        <Empty title="No conversations yet" hint="Open a product or shop page and choose “Message” to ask a store a question." />
       ) : (
         <div className="grid h-[70vh] overflow-hidden rounded-lg border border-stone-200 md:grid-cols-[300px_1fr]">
           <ul className={`${active ? "hidden md:block" : ""} overflow-y-auto border-r border-stone-200`}>

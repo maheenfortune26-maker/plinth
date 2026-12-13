@@ -46,7 +46,7 @@ function SearchBox({ onDone }) {
     <div ref={box} className="relative w-full">
       <form onSubmit={submit} role="search">
         <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-500" />
-        <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} placeholder="Search for something handmade" className="input rounded-full bg-stone-100 pl-9 border-transparent" aria-label="Search products" />
+        <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} placeholder="Search for products and gifts" className="input rounded-full bg-stone-100 pl-9 border-transparent" aria-label="Search products" />
       </form>
       {open && results.length > 0 && (
         <ul className="absolute left-0 right-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-lg border border-stone-200 bg-white p-1 shadow-lg">
@@ -100,7 +100,7 @@ export default function Header() {
         <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
           <NavLink to="/shop" className={link}>Shop</NavLink>
           <NavLink to="/events" className={link}>Events</NavLink>
-          <NavLink to="/makers" className={link}>Makers</NavLink>
+          <NavLink to="/makers" className={link}>Stores</NavLink>
         </nav>
         <div className="mx-auto hidden w-full max-w-md md:block"><SearchBox /></div>
         <div className="ml-auto flex items-center gap-1 md:ml-0">
@@ -136,7 +136,7 @@ export default function Header() {
           <div className="mb-6 flex items-center justify-between"><Logo /><button onClick={() => setMenu(false)} aria-label="Close menu" className="p-2"><X size={22} /></button></div>
           <SearchBox onDone={() => setMenu(false)} />
           <nav className="mt-6 flex flex-col gap-1 font-display text-2xl font-semibold">
-            {[["/shop", "Shop"], ["/events", "Events"], ["/makers", "Makers"], ["/wishlist", "Wishlist"], ...(user ? [] : [["/login", "Sign in"], ["/register", "Create account"]])].map(([to, label]) => (
+            {[["/shop", "Shop"], ["/events", "Events"], ["/makers", "Stores"], ["/wishlist", "Wishlist"], ...(user ? [] : [["/login", "Sign in"], ["/register", "Create account"]])].map(([to, label]) => (
               <Link key={to} to={to} onClick={() => setMenu(false)} className="rounded px-2 py-3 hover:bg-stone-100">{label}</Link>
             ))}
           </nav>

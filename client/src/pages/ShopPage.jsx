@@ -45,7 +45,7 @@ export default function ShopPage() {
       <div className="mt-10">
         {items.loading ? <PageLoader /> : items.data?.products?.length ? (
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">{items.data.products.map((p) => <ProductCard key={p._id} product={{ ...p, shop }} />)}</div>
-        ) : <Empty title="Nothing listed yet" hint="This maker hasn't added any products." />}
+        ) : <Empty title="Nothing listed yet" hint="This store hasn't added any products." />}
       </div>
     </div>
   );

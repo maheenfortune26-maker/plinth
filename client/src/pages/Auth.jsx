@@ -114,7 +114,7 @@ export function Register() {
     submit(fd);
   };
   return (
-    <Frame title="Create your account" sub="Save favourites, track orders and message makers." foot={<>Already have an account? <Link to="/login" className="font-medium text-moss hover:underline">Sign in</Link></>}>
+    <Frame title="Create your account" sub="Save favourites, track orders and message stores." foot={<>Already have an account? <Link to="/login" className="font-medium text-moss hover:underline">Sign in</Link></>}>
       <form onSubmit={go} className="space-y-4">
         <AvatarPick file={file} setFile={setFile} />
         <Field label="Full name"><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} required autoComplete="name" /></Field>

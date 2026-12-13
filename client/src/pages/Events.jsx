@@ -29,7 +29,7 @@ export default function Events() {
               </Link>
             ))}
           </div>
-        ) : <Empty title="No events running" hint="Check back soon. Makers add new drops all the time." />}
+        ) : <Empty title="No events running" hint="Check back soon. Stores add new drops all the time." />}
       </div>
     </div>
   );
