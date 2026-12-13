@@ -11,10 +11,10 @@ import { Avatar } from "../components/ui";
 export const Logo = ({ inverted = false, className = "" }) => (
   <Link to="/" className={`flex items-center gap-2.5 ${className}`} aria-label="Plinth home">
     <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="7" fill={inverted ? "#FFFFFF" : "#1C1917"} />
-      <path d="M9 23V9h8a5 5 0 0 1 0 10h-3v4z" fill={inverted ? "#1C1917" : "#FFFFFF"} />
+      <rect width="32" height="32" rx="7" fill={inverted ? "#FAF8F5" : "#1C1917"} />
+      <path d="M9 23V9h8a5 5 0 0 1 0 10h-3v4z" fill={inverted ? "#1C1917" : "#FAF8F5"} />
     </svg>
-    <span className={`font-display text-2xl font-bold tracking-tight ${inverted ? "text-white" : "text-ink"}`}>
+    <span className={`font-display text-2xl font-bold tracking-tight ${inverted ? "text-stone-50" : "text-ink"}`}>
       Plinth
     </span>
   </Link>
@@ -66,7 +66,7 @@ function SearchBox({ onDone }) {
           }}
           onFocus={() => setOpen(true)}
           placeholder="Search products, stores, materials, or craft..."
-          className="w-full rounded-full border border-stone-200 bg-stone-100/70 py-2 pl-9 pr-4 text-sm text-ink placeholder:text-stone-500 transition-colors focus:border-charcoal focus:bg-white focus:outline-none"
+          className="w-full rounded-full border border-stone-200 bg-stone-100/80 py-2 pl-9 pr-4 text-sm text-ink placeholder:text-stone-500 transition-colors focus:border-charcoal focus:bg-white focus:outline-none"
           aria-label="Search products"
         />
       </form>
@@ -129,7 +129,7 @@ export default function Header() {
   const dash = user?.role === "admin" ? "/admin" : "/seller";
 
   return (
-    <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-stone-200 bg-stone-50/95 backdrop-blur">
       {/* Top Announcement Strip */}
       <div className="bg-charcoal px-4 py-2 text-center text-xs tracking-wide text-stone-200">
         <div className="container-x flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
@@ -137,14 +137,14 @@ export default function Header() {
           <span className="text-stone-500">•</span>
           <span className="hidden sm:inline">Support independent makers & small studios</span>
           <span className="hidden text-stone-500 sm:inline">•</span>
-          <Link to="/sell" className="font-medium text-white underline underline-offset-4 hover:text-stone-300">
+          <Link to="/sell" className="font-medium text-stone-50 underline underline-offset-4 hover:text-stone-300">
             Sell on Plinth
           </Link>
         </div>
       </div>
 
       {/* Main Header Row */}
-      <div className="container-x flex h-16 items-center gap-6 bg-white">
+      <div className="container-x flex h-16 items-center gap-6">
         <button className="-ml-2 p-2 text-ink md:hidden" onClick={() => setMenu(true)} aria-label="Open menu">
           <Menu size={22} />
         </button>
@@ -218,19 +218,19 @@ export default function Header() {
             </Link>
           )}
 
-          <Link to="/wishlist" className="relative rounded-full p-2 text-ink hover:bg-stone-100" aria-label={`Wishlist, ${wishCount} saved`}>
+          <Link to="/wishlist" className="relative rounded-full p-2 text-ink hover:bg-stone-200/60" aria-label={`Wishlist, ${wishCount} saved`}>
             <Heart size={20} />
             {wishCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-charcoal px-1 text-[10px] font-semibold text-white">
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-charcoal px-1 text-[10px] font-semibold text-stone-50">
                 {wishCount}
               </span>
             )}
           </Link>
 
-          <Link to="/cart" className="relative rounded-full p-2 text-ink hover:bg-stone-100" aria-label={`Bag, ${cartCount} items`}>
+          <Link to="/cart" className="relative rounded-full p-2 text-ink hover:bg-stone-200/60" aria-label={`Bag, ${cartCount} items`}>
             <ShoppingBag size={20} />
             {cartCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-charcoal px-1 text-[10px] font-semibold text-white">
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-charcoal px-1 text-[10px] font-semibold text-stone-50">
                 {cartCount}
               </span>
             )}
@@ -243,7 +243,7 @@ export default function Header() {
       </div>
 
       {/* Sub-Navigation Bar */}
-      <nav className="hidden border-t border-stone-200/80 bg-white md:block" aria-label="Main">
+      <nav className="hidden border-t border-stone-200/80 bg-stone-50 md:block" aria-label="Main">
         <div className="container-x flex h-11 items-center gap-7">
           <NavLink to="/" end className={navLink}>Home</NavLink>
           <NavLink to="/shop" className={navLink}>Shop All</NavLink>
@@ -256,7 +256,7 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {menu && (
-        <div className="fixed inset-0 z-50 bg-white p-4 md:hidden">
+        <div className="fixed inset-0 z-50 bg-stone-50 p-4 md:hidden">
           <div className="mb-6 flex items-center justify-between">
             <Logo />
             <button onClick={() => setMenu(false)} aria-label="Close menu" className="p-2 text-ink">
@@ -279,7 +279,7 @@ export default function Header() {
                     ["/register", "Create account"],
                   ]),
             ].map(([to, label]) => (
-              <Link key={to} to={to} onClick={() => setMenu(false)} className="rounded px-2 py-3 text-ink hover:bg-stone-100">
+              <Link key={to} to={to} onClick={() => setMenu(false)} className="rounded px-2 py-3 text-ink hover:bg-stone-200/60">
                 {label}
               </Link>
             ))}

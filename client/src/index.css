@@ -7,7 +7,7 @@
     -webkit-font-smoothing: antialiased;
   }
   body {
-    @apply bg-white font-sans text-ink;
+    @apply bg-stone-50 font-sans text-ink;
   }
   h1, h2, h3, h4 {
     @apply font-display tracking-tight text-ink;
