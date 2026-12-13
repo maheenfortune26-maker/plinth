@@ -3,7 +3,7 @@ import { Heart } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import { toggleWish } from "../features/wishlistSlice";
-import { addToCart } from "../features/cartSlice";
+import { addItem } from "../features/cartSlice";
 import { money } from "../app/format";
 import { Stars } from "./ui";
 
@@ -20,7 +20,7 @@ export default function ProductCard({ product }) {
   const handleAdd = (e) => {
     e.preventDefault();
     if (soldOut) return;
-    dispatch(addToCart({ product, qty: 1 }));
+    dispatch(addItem({ ...product, qty: 1 }));
     toast.success(`Added ${product.name} to bag`);
   };
 
