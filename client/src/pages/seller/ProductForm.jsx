@@ -51,7 +51,7 @@ export default function ProductForm({ endpoint, initial, isEvent, onDone }) {
           <Field label="Ends" hint="At least 3 days after the start."><input className="input" type="date" min={minEnd} value={f.endDate} onChange={set("endDate")} required /></Field>
         </div>
       )}
-      <Field label={editing ? "Add more images" : "Images"} hint="Up to 6 images, 5 MB each.">
+      <Field label={editing ? "Replace images" : "Images"} hint="Up to 6 images, 5 MB each.">
         <input className="input" type="file" accept="image/*" multiple onChange={(e) => setFiles([...e.target.files].slice(0, 6))} />
       </Field>
       {files.length > 0 && <div className="flex flex-wrap gap-2">{files.map((file, i) => <img key={i} src={URL.createObjectURL(file)} alt="" className="h-16 w-16 rounded object-cover" />)}</div>}
