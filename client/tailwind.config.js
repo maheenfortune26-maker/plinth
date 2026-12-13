@@ -10,17 +10,17 @@ export default {
           muted: "#57534E",
         },
         stone: {
-          50: "#FAF8F5",
-          100: "#F4F1EC",
-          200: "#E6E1D8",
-          300: "#D4CEC3",
+          50: "#FFFFFF",
+          100: "#F5F5F4",
+          200: "#E7E5E4",
+          300: "#D6D3D1",
           500: "#78716C",
           700: "#44403C",
         },
         moss: {
           DEFAULT: "#1C1917",
           dark: "#0C0A09",
-          tint: "#F4F1EC",
+          tint: "#F5F5F4",
         },
       },
       fontFamily: {
