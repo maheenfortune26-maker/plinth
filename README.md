@@ -1,42 +1,43 @@
-
 # Plinth
 
-A multi-seller site where customers can purchase from multiple stores. Sellers manage their own store and access a back-end area. An administrator manages the system.
+A multi-vendor marketplace. Customers can buy from several independent stores in one checkout, each store runs its own dashboard, and an admin looks after the whole platform.
 
-Example of implementing a multi-vendor system – determining who places an order, who is paid and when, and managing financial transactions on the server.
+I built it as a case study in the awkward parts of running a marketplace: who gets which order, who gets paid and when, and keeping all of the money logic on the server.
 
+- Live site: https://plinth-shop.vercel.app
+- API: https://plinth-ten-rho.vercel.app
 
+## What it does
 
-## What's in it
+Customers can search and filter products, save favourites, pay by card (Stripe) or cash on delivery, cancel an order before it ships, and ask for a refund once it has been delivered. They can also review what they bought and message a store.
 
-Customers can search for, favourite and purchase (credit card - via Stripe and/or cash on delivery) products. They can also amend (cancel) orders prior to dispatch and ask for a refund after goods have been delivered. Customers can also add comments about products they have received and communicate with stores.
-Sellers have access to a back-end area to view sales information, manage product listings (including uploading multiple images), set up temporary promotions and generate discount codes. Orders are displayed here along with their status. Refunds can also be processed. Sellers can then withdraw funds from their account based on sales proceeds.
+Stores get a dashboard with sales figures, product management (with several images per product), time-limited events and discount codes. Orders show up in a queue with their status, refunds are handled there too, and stores can withdraw their earnings.
 
-Admins can view statistics relating to the system. They can also block both customers and stores. All orders can be viewed and admin can authorise or decline fund withdrawal requests.
+Admins can see platform-wide statistics, block customers or stores, look at every order, and approve or reject withdrawal requests.
 
-Multiple orders are generated for items purchased across different stores. Each store only sees and delivers orders for itself.
+A basket with items from three stores turns into three orders. Each store only sees and ships its own.
 
 ## Stack
 
 | Layer | Tools |
 | --- | --- |
-Client React 18, Vite, Tailwind CSS, Redux Toolkit, React Router, Recharts
+| Client | React 18, Vite, Tailwind CSS, Redux Toolkit, React Router, Recharts |
 | Server | Node, Express, Mongoose, Socket.io |
 | Database | MongoDB Atlas |
 | Payments | Stripe Payment Intents |
-| Media | Cloudinary |
+| Images | Cloudinary |
 | Email | Nodemailer (optional) |
 
 ## Running it locally
 
-You will require NodeJS v18+, access to a MongoDB Atlas database, and a Cloudinary and Stripe (test) account.
+You need Node 18 or newer, a MongoDB Atlas database, a Cloudinary account and a Stripe account (test mode is fine).
 
 ```bash
 # API
 cd server
-cp .env.example .env      # fill in the values
+cp .env.example .env      # then fill in the values
 npm install
-npm run seed:admin        # creates the admin account from ADMIN_EMAIL / ADMIN_PASSWORD
+npm run seed:admin        # creates the admin account from ADMIN_EMAIL and ADMIN_PASSWORD
 npm run dev
 
 # Client, in a second terminal
@@ -46,59 +47,89 @@ npm install
 npm run dev
 ```
 
-Client and API run on http://localhost:5173 and http://localhost:5000 respectively.
+The client runs on http://localhost:5173 and the API on http://localhost:5000.
 
 ### Environment variables
 
-For the server (server/.env):
+Server (`server/.env`):
 
 | Name | Notes |
 | --- | --- |
-MONGO_URI Atlas connection details. Remove < and > around password if you pasted this from Atlas. Add a database name (eg .../plinth). JWT_SECRET and ACTIVATION_SECRET Long, randomly generated strings. CLIENT_URL Customer facing domain(s) – do not include a trailing slash. Separate with commas if using multiple. CLOUDINARY_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET Details available from Cloudinary.
+| `MONGO_URI` | Your Atlas connection string. Take the `<` and `>` off the password if you copied it from Atlas, and put the database name on the end (for example `.../plinth`). Without a name MongoDB quietly uses a database called `test`. |
+| `JWT_SECRET`, `ACTIVATION_SECRET` | Long random strings. |
+| `CLIENT_URL` | The address of the client, with no trailing slash. Separate several with commas. Requests from any other address are refused. |
+| `CLOUDINARY_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | From the Cloudinary dashboard. |
 | `STRIPE_SECRET_KEY` | `sk_test_...` |
-STRIPE_SECRET_KEY sk_test_... [ `SMTP_*` OPTIONAL] If blank then customer account validation occurs instantly – no emails are sent. ADMIN_EMAIL and ADMIN_PASSWORD Only used once (by a seeding script).
+| `SMTP_*` | Optional. If `SMTP_HOST` is empty, new accounts are verified straight away and no email is sent. |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Only used by the admin seed script. Keep them in your local `.env`, not on the host. |
 | `PLATFORM_FEE_PERCENT` | Defaults to 10. |
 
-For the client (client/.env):
-Stripe test credit card: 4242 4242 4242 4242. Expiry date can be any future date. CVC can be any number.
+Client (`client/.env`): `VITE_API_URL` (the API address, without `/api`) and `VITE_STRIPE_PUBLIC_KEY` (`pk_test_...`).
+
+To try a card payment, use `4242 4242 4242 4242` with any future expiry date and any CVC.
+
 ## Deploying
-Client and API are deployed independently.
 
-API on Render (or Railway)
-Create a new web service using this project – specify server as the root folder. Use npm install to install dependencies and then npm start to start the service. Add environment variables as above. Ensure NODE_ENV is set to production. Also specify CLIENT_URL as the address of your Vercel deployment. In Atlas, open Network Access and permit access from the IP address of the machine being used to deploy. For a ‘hobby’ deployment 0.0.0.0/0 will suffice. Run npm run seed:admin (once) using the Render terminal (or run locally specifying the same database).
+The client and the API are two separate projects. This is how the live site is set up, with both on Vercel.
 
-Client on Vercel
-Import this project (specify client as the root folder). Choose Vite as the framework. Enter the Render URL (without the /api part) as VITE_API_URL. Also enter the Stripe public key. The vercel.json file already sets up re-direction so that deep links function correctly.
+**API**
+1. Import the repository into Vercel, set the root directory to `server` and the preset to **Other**.
+2. Add the server environment variables, with `NODE_ENV=production`.
+3. `server/api/index.js` and `server/vercel.json` are already in the repo. They run the Express app as a single serverless function and reuse the database connection between requests.
+4. In Atlas, open Network Access and allow the host. For a hobby project `0.0.0.0/0` works.
+5. Run `npm run seed:admin` once from your own machine, pointed at the same database.
 
-Both client and API use httpOnly cookies. Additionally, in production, cookies also use attributes SameSite=None; Secure – which allows customers to login to both sites (which must both use HTTPS). This is key to enabling cross domain login.
+**Client**
+1. Import the same repository again, root directory `client`, preset **Vite**.
+2. Set `VITE_API_URL` to the API address and add the Stripe public key.
+3. `client/vercel.json` rewrites every path to the app so deep links work.
 
-(Note: Render’s free service puts services to sleep when they are not active. So, following periods of inactivity the first request to a service may take around 30 seconds to process.)
+Finally, set `CLIENT_URL` on the API to the exact client address and redeploy the API. Sign-in won't work until you do.
+
+Things that caught me out:
+
+- Use the main domain (for example `plinth-shop.vercel.app`) and not the long preview addresses Vercel generates for each deployment. The API only accepts the address in `CLIENT_URL`, so a preview link shows an empty store.
+- Vercel can't hold a WebSocket open, so on this setup the chat inbox checks for new messages every five seconds instead of getting them instantly. For instant delivery, run the API on a host that stays on, such as Render or Railway (build `npm install`, start `npm start`). The code doesn't change.
+- Vercel rejects requests bigger than about 4.5 MB, so keep product photos small.
+- Login cookies are `httpOnly` and, in production, `SameSite=None; Secure`, so both sites must be on HTTPS. Some browsers block cookies between two different domains. Putting both on subdomains of the same custom domain avoids that.
+- Render's free tier goes to sleep when idle, so the first request after a quiet spell can take around 30 seconds.
 
 ## How the money works
-Product IDs and quantities are sent from the browser to the server. Prices are looked up and then adjusted for any discounts. Delivery charges are added and a total cost calculated. Never trust any client-side data relating to pricing. For credit card payments, the server generates a Stripe Payment Intent for the total cost. Once an order is submitted the server then connects to Stripe to confirm that the Payment Intent was successfully processed. It also confirms that the amount corresponds to that for the order and that it relates to the correct customer. Further, it ensures that the Payment Intent has not already been used. A platform charge is added to each order. A seller’s portion of order proceeds is added to their account when an order is labelled as delivered (not earlier). When approving a refund (if funds were previously added to a customer’s account) items are re-stocked and cards refunded. Withdrawals cause an immediate (single) update to a customer’s account balance. So funds cannot be double spent. Declining a withdrawal reinstates funds.
+
+- The browser only sends product ids and quantities. The server looks up the prices, applies any coupon, adds delivery and works out the total. Nothing about price is taken from the client.
+- For card payments, the server creates a Stripe Payment Intent for that total. When the order is placed it asks Stripe about the intent and checks that it succeeded, that the amount matches, that it belongs to the same customer and that it hasn't already been used.
+- Each order records the platform fee. The store's share is added to its balance when the order is marked as delivered, not before.
+- Approving a refund takes that share back off the store's balance (if it had already been added), puts the items back in stock and refunds the card.
+- A withdrawal takes the money off the store's balance in a single atomic update, so the same money can't be requested twice. Rejecting a withdrawal puts it back.
 
 ## Project layout
-```
 
+```
 server/src
-models/        Mongoose schemas
-controllers/   Request handlers, one file per area
-routes/        All routes in one file, grouped by role
-middleware/    Auth, roles, error handling
-utils/         Tokens, mail, Cloudinary upload helpers
-socket.js      Chat presence and delivery
+  models/        Mongoose schemas
+  controllers/   Request handlers, one file per area
+  routes/        All routes in one file, grouped by role
+  middleware/    Auth, roles, error handling
+  utils/         Tokens, mail, Cloudinary upload helpers, seed scripts
+  socket.js      Chat presence and delivery
 
 client/src
-pages/         Storefront, account, seller/ and admin/
-components/    Shared UI
-features/      Redux slices (auth, cart, wishlist)
-api/           Axios instance
+  pages/         Storefront, account, seller/ and admin/
+  components/    Shared UI and the error boundary
+  features/      Redux slices (auth, cart, wishlist)
+  api/           Axios instance
 ```
 
 ## Known limits
 
-Flat rate ($5) per store for delivery charges. No integration with delivery services. Credit card payments are authorised in the browser. The server then verifies these payments. Note – there is no Stripe webhook so if a customer closes their browser before an order is created following a card payment, manual action is required to reconcile payments. Implementation of a webhook should be considered for production deployment. Only text-based chat is supported. Fund withdrawals are managed (and authorised) via the admin area. Actual fund transfers occur externally (outside of this application). Only USD currency is supported. Automated testing is not currently implemented.
+- Delivery is a flat $5 per store, free when a store's items come to $75 or more. There is no courier integration.
+- Card payments are confirmed in the browser and then checked by the server. There is no Stripe webhook, so if a customer closes the tab after paying but before the order is created, the payment has to be matched up by hand. A webhook is the next thing to add for production.
+- Chat is text only.
+- Withdrawals are approved in the admin area, but the money itself is moved outside the app.
+- The newsletter box in the footer only shows a confirmation message. It isn't connected to a mailing service.
+- Prices are in USD only.
+- There are no automated tests yet.
 
 ## Credits
 
-This project follows the multi-vendor system described in Becodemy’s MERN tutorial series. Improvements include restructured code, implementation of a unified (role-based) authentication system (rather than separate logins for customers and stores), moving price calculations to the server, replacing local image storage with Cloudinary, adding an admin interface and developing a bespoke UI.
+The scope follows the multi-vendor system in Becodemy's MERN tutorial series. What I changed: restructured the code, used one role-based login instead of separate customer and store logins, moved price calculation to the server, replaced local image storage with Cloudinary, built the admin area and designed my own interface.
