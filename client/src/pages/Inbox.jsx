@@ -46,7 +46,7 @@ export default function Inbox() {
     return () => { s.off("message:new", onMsg); s.off("presence", setOnline); s.off("typing", onTyping); clearTimeout(t); };
   }, []);
 
-  useEffect(() => bottom.current?.scrollIntoView({ behavior: "smooth" }), [messages]);
+  useEffect(() => { bottom.current?.scrollIntoView({ behavior: "smooth" }); }, [messages]);
 
   // Fallback for hosts without WebSockets (e.g. Vercel): refresh every 5 seconds while the tab is open
   useEffect(() => {
