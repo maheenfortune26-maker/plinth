@@ -3,15 +3,34 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#1F2328",
-        stone: { 50: "#FAF9F7", 100: "#F5F4F2", 200: "#E7E5E1", 300: "#D4D1CB", 500: "#8A867E", 700: "#4B4842" },
-        moss: { DEFAULT: "#2F5D4E", dark: "#244A3E", tint: "#E8F0EC" },
+        ink: "#1C1917",
+        charcoal: {
+          DEFAULT: "#1C1917",
+          soft: "#292524",
+          muted: "#57534E",
+        },
+        stone: {
+          50: "#FAF8F5",
+          100: "#F4F1EC",
+          200: "#E6E1D8",
+          300: "#D4CEC3",
+          500: "#78716C",
+          700: "#44403C",
+        },
+        moss: {
+          DEFAULT: "#1C1917",
+          dark: "#0C0A09",
+          tint: "#F4F1EC",
+        },
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
+        display: ['"Playfair Display"', "Georgia", "serif"],
         sans: ['"DM Sans"', "system-ui", "sans-serif"],
       },
-      borderRadius: { DEFAULT: "6px", lg: "10px" },
+      borderRadius: {
+        DEFAULT: "6px",
+        lg: "10px",
+      },
     },
   },
   plugins: [],
