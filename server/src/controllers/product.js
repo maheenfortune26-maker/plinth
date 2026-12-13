@@ -66,7 +66,12 @@ export const updateProduct = asyncHandler(async (req, res) => {
     if (req.body[k] !== undefined && req.body[k] !== "") product[k] = req.body[k];
   }
   if (req.body.tags !== undefined) product.tags = parseTags(req.body.tags);
-  if (req.files?.length) product.images.push(...(await uploadMany(req.files, "plinth/products")));
+  if (req.files?.length) {
+    // New photos replace the old ones, which are removed from Cloudinary
+    const fresh = await uploadMany(req.files, "plinth/products");
+    await Promise.all(product.images.map((i) => removeImage(i.public_id)));
+    product.images = fresh;
+  }
   await product.save();
   res.json({ product });
 });
